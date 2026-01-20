@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Programador</title>
+
+<style>
+:root {
+  --amarelo: #fcbf00;
+  --preto: #0f0f0f;
+  --cinza: #1c1c1c;
+  --branco: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: var(--preto);
+  color: var(--branco);
+}
+
+/* HEADER */
+header {
+  padding: 25px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--preto), var(--cinza));
+}
+
+header h1 {
+  color: var(--amarelo);
+  font-size: 2.5rem;
+}
+
+header p {
+  margin-top: 10px;
+  color: #ddd;
+}
+
+/* SEÇÕES */
+section {
+  padding: 50px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+section h2 {
+  color: var(--amarelo);
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+/* SOBRE */
+.sobre p {
+  line-height: 1.7;
+  color: #e0e0e0;
+}
+
+/* SERVIÇOS */
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--cinza);
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  color: var(--amarelo);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #ccc;
+}
+
+/* BOTÕES */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: var(--amarelo);
+  color: var(--preto);
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ffd500;
+  transform: scale(1.05);
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: var(--cinza);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.popup-content h3 {
+  color: var(--amarelo);
+  margin-bottom: 10px;
+}
+
+.popup-content p {
+  margin-bottom: 20px;
+  color: #ddd;
+}
+
+.popup-content button {
+  background: var(--amarelo);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #000;
+  color: #aaa;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Mundo Programador</h1>
+  <p>Soluções digitais, sites modernos e parcerias estratégicas</p>
+</header>
+
+<section class="sobre">
+  <h2>Quem somos</h2>
+  <p>
+    O <strong>Mundo Programador</strong> é um projeto focado em ajudar pessoas,
+    criadores e empresas a entrarem no mundo digital. Criamos sites, páginas
+    personalizadas, automações simples e oferecemos suporte para quem quer
+    crescer online.
+  </p>
+</section>
+
+<section>
+  <h2>Como funcionam nossos serviços</h2>
+
+  <div class="servicos">
+    <div class="card">
+      <h3>Planejamento</h3>
+      <p>Entendemos sua ideia, objetivo e público para criar a melhor solução digital.</p>
+    </div>
+
+    <div class="card">
+      <h3>Criação</h3>
+      <p>Desenvolvemos sites modernos, rápidos e responsivos com design profissional.</p>
+    </div>
+
+    <div class="card">
+      <h3>Entrega e Suporte</h3>
+      <p>Após a entrega, oferecemos suporte e ajustes para garantir sua satisfação.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Contato e Parcerias</h2>
+
+  <div class="botoes">
+    <button onclick="abrirPopup('email')">📧 Email</button>
+    <button onclick="abrirPopup('parceria')">🤝 Fazer Parceria</button>
+  </div>
+</section>
+
+<!-- POPUPS -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <h3 id="popupTitulo"></h3>
+    <p id="popupTexto"></p>
+    <button onclick="fecharPopup()">Fechar</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 - Mundo Programador | Todos os direitos reservados
+</footer>
+
+<script>
+function abrirPopup(tipo) {
+  const popup = document.getElementById("popup");
+  const titulo = document.getElementById("popupTitulo");
+  const texto = document.getElementById("popupTexto");
+
+  if (tipo === "email") {
+    titulo.innerText = "Contato por Email";
+    texto.innerText = "Entre em contato conosco pelo email: mundoprogramador@gmail.com";
+  }
+
+  if (tipo === "parceria") {
+    titulo.innerText = "Parcerias";
+    texto.innerText = "Quer fazer parceria com o Mundo Programador? Chame a gente na DM do Instagram ou por email para conversarmos.";
+  }
+
+  popup.style.display = "flex";
+}
+
+function fecharPopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html> 
